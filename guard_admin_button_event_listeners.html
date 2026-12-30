@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BZK — Real Estate &amp; Fast-Moving Offers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cormorant Garamond', 'Noto Naskh Arabic', 'Amiri', 'Georgia', 'serif'],
+            sans: ['Inter', 'Tajawal', 'Noto Naskh Arabic', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090b0f',
+            slateLuxury: '#11151c',
+            champagne: '#d4af6a',
+            goldBright: '#ecc982',
+          },
+          boxShadow: {
+            glowGold: '0 0 30px rgba(212, 175, 106, 0.22)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom luxury styling, RTL/LTR script stacks & fast-moving animations */
+    body {
+      background-color: #090b0f;
+      color: #f3f4f6;
+      font-family: 'Inter', 'Tajawal', 'Noto Naskh Arabic', sans-serif;
+      overflow-x: hidden;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Tajawal', 'Noto Naskh Arabic', 'Inter', sans-serif;
+    }
+
+    html[dir="rtl"] .font-display {
+      font-family: 'Noto Naskh Arabic', 'Amiri', 'Cormorant Garamond', serif;
+    }
+
+    .glass-nav {
+      background: rgba(9, 11, 15, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(212, 175, 106, 0.16);
+    }
+
+    /* Fast-moving marquee ticker */
+    @keyframes tickerMove {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 22s linear infinite;
+      will-change: transform;
+    }
+    .marquee-wrapper:hover .marquee-track,
+    .marquee-track.paused {
+      animation-play-state: paused;
+    }
+
+    /* Fast-moving featured offers horizontal rail */
+    @keyframes railMove {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .rail-track {
+      display: flex;
+      width: max-content;
+      gap: 1.5rem;
+      animation: railMove 24s linear infinite;
+      will-change: transform;
+    }
+    .rail-wrapper:hover .rail-track,
+    .rail-track.paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes stagePulse {
+      0%, 100% { box-shadow: 0 0 0 rgba(212, 175, 106, 0); }
+      50% { box-shadow: 0 0 38px rgba(212, 175, 106, 0.18); }
+    }
+    .stage-glow {
+      animation: stagePulse 4s ease-in-out infinite;
+    }
+    .rail-wrapper:hover .rail-track,
+    .rail-track.paused {
+      animation-play-state: paused;
+    }
+
+    /* Crisp 4K shimmer & subtle zoom */
+    .card-4k-img {
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .property-card:hover .card-4k-img {
+      transform: scale(1.07);
+    }
+
+    /* Fallback gradient surface when offline or blocked in strict iframes */
+    .img-fallback-bg {
+      background: radial-gradient(circle at 25% 20%, rgba(212, 175, 106, 0.28), rgba(17, 21, 28, 0.96) 65%);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #090b0f; }
+    ::-webkit-scrollbar-thumb { background: #272d3a; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4af6a; }
+  </style>
+</head>
+<body class="bg-obsidian text-gray-100 antialiased selection:bg-champagne/30 selection:text-goldBright">
+
+  <!-- Sticky Glassmorphism Navigation Bar -->
+  <header class="glass-nav sticky top-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-20 py-2 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-3 shrink-0 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-champagne to-amber-700 flex items-center justify-center text-obsidian font-display font-bold text-2xl shadow-glowGold group-hover:scale-105 transition">
+          B
+        </div>
+        <div class="leading-tight">
+          <span class="font-display text-2xl font-semibold tracking-wide text-white">BZK <span class="text-champagne">Estates</span></span>
+          <span id="brandSub" class="block text-[10px] uppercase tracking-[0.22em] text-gray-400">Estates &amp; Offers</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-300">
+        <button type="button" data-nav-mode="Buy" class="nav-mode-btn hover:text-champagne transition cursor-pointer" data-i18n="navBuy">Buy</button>
+        <button type="button" data-nav-mode="Rent" class="nav-mode-btn hover:text-champagne transition cursor-pointer" data-i18n="navRent">Rent</button>
+        <button type="button" data-nav-mode="Off-Plan" class="nav-mode-btn hover:text-champagne transition cursor-pointer" data-i18n="navOffPlan">Off-Plan</button>
+        <a href="#fast-offers" class="hover:text-champagne transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span data-i18n="navFastOffers">Fast Offers</span>
+        </a>
+        <a href="#neighborhoods" class="hover:text-champagne transition" data-i18n="navDistricts">Neighborhoods</a>
+        <a href="#contact" class="hover:text-champagne transition" data-i18n="navAdvisors">Advisors</a>
+      </nav>
+
+      <!-- Controls: Language, Currency, Saved, Tour -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Trilingual Switcher -->
+        <div id="langSwitcher" role="group" aria-label="Language Switcher" class="inline-flex items-center bg-slateLuxury/95 border border-white/15 rounded-xl p-0.5 text-xs font-semibold">
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1.5 rounded-lg bg-champagne text-obsidian transition cursor-pointer">EN</button>
+          <button type="button" data-lang="ckb" class="lang-btn px-2.5 py-1.5 rounded-lg text-gray-300 hover:text-white transition cursor-pointer">کوردی</button>
+          <button type="button" data-lang="ar" class="lang-btn px-2.5 py-1.5 rounded-lg text-gray-300 hover:text-white transition cursor-pointer">عربي</button>
+        </div>
+
+        <!-- Currency Switcher -->
+        <select id="currencySelect" aria-label="Select Currency" class="bg-slateLuxury/95 border border-white/15 rounded-xl px-2.5 py-2 text-xs sm:text-sm font-medium text-champagne focus:outline-none focus:border-champagne cursor-pointer">
+          <option value="USD">USD ($)</option>
+          <option value="AED">AED (د.إ)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="IQD">IQD (د.ع)</option>
+        </select>
+
+        <!-- Saved Drawer Trigger -->
+        <button type="button" id="openSavedBtn" class="relative flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slateLuxury/95 border border-white/15 hover:border-champagne/60 text-xs sm:text-sm font-medium transition cursor-pointer">
+          <svg class="w-4 h-4 text-champagne" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span class="hidden sm:inline" data-i18n="savedLabel">Saved</span>
+          <span id="savedCount" class="px-1.5 py-0.5 rounded-full bg-champagne text-obsidian text-[11px] font-bold">0</span>
+        </button>
+
+        <!-- Open Account Trigger -->
+        <button type="button" id="openAccountBtn" class="px-3.5 py-2 rounded-xl bg-white/10 border border-champagne/40 hover:bg-champagne/20 text-champagne text-xs sm:text-sm font-semibold transition cursor-pointer" data-i18n="openAccountBtn">
+          Open Account
+        </button>
+
+        <a href="#contact" class="hidden md:inline-flex items-center px-3.5 py-2 rounded-xl bg-gradient-to-r from-champagne to-goldBright text-obsidian text-xs sm:text-sm font-semibold shadow-glowGold hover:brightness-110 transition" data-i18n="tourCta">
+          Private Tour
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Fast-Moving Offers Ticker Strip -->
+  <div class="marquee-wrapper bg-gradient-to-r from-[#141820] via-[#1b1913] to-[#141820] border-b border-champagne/25 py-2.5 overflow-hidden">
+    <div id="tickerTrack" class="marquee-track items-center gap-8 text-xs sm:text-sm"></div>
+  </div>
+
+  <!-- Compact Filter & Motion Bar (Headline banners removed for full-bleed offers stage) -->
+  <section id="top" class="border-b border-white/10 bg-obsidian/95 py-3.5 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <form id="heroSearchForm" class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+        <input id="searchLocation" type="text" data-i18n-placeholder="searchLocationPlaceholder" placeholder="Erbil Empire, Dubai Marina, Palm..." class="lg:col-span-2 bg-slateLuxury border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-champagne" />
+
+        <select id="searchType" aria-label="Property Type" class="bg-slateLuxury border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-champagne">
+          <option value="All" data-i18n="typeAll">All Types</option>
+          <option value="Villa" data-i18n="typeVilla">Villa</option>
+          <option value="Penthouse" data-i18n="typePenthouse">Penthouse</option>
+          <option value="Sky Residence" data-i18n="typeSky">Sky Residence</option>
+          <option value="Townhouse" data-i18n="typeTownhouse">Townhouse</option>
+        </select>
+
+        <select id="searchBudget" aria-label="Max Budget (USD)" class="bg-slateLuxury border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-champagne">
+          <option value="999999999" data-i18n="budgetAny">Any Budget</option>
+          <option value="1500000" data-i18n="budget15">Up to $1.5M</option>
+          <option value="3500000" data-i18n="budget35">Up to $3.5M</option>
+          <option value="7500000" data-i18n="budget75">Up to $7.5M</option>
+        </select>
+
+        <button type="submit" class="py-2 px-4 rounded-xl bg-gradient-to-r from-champagne to-goldBright text-obsidian font-semibold text-sm hover:brightness-110 transition shadow-glowGold cursor-pointer" data-i18n="searchBtn">
+          Search Deals
+        </button>
+      </form>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button type="button" id="toggleMotionBtn" class="px-3.5 py-2 rounded-xl bg-slateLuxury border border-white/15 hover:border-champagne text-xs sm:text-sm font-medium text-gray-200 transition cursor-pointer">
+          Pause Motion
+        </button>
+        <button type="button" id="boostSpeedBtn" class="px-3.5 py-2 rounded-xl bg-champagne/20 border border-champagne/50 hover:bg-champagne/30 text-xs sm:text-sm font-semibold text-champagne transition cursor-pointer">
+          Speed: 1x
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Width Fast-Moving Real Estate Offers Stage -->
+  <section id="fast-offers" class="py-5 sm:py-7 border-b border-champagne/20 bg-gradient-to-b from-[#0d1016] via-[#12161f] to-obsidian stage-glow">
+    <div class="rail-wrapper overflow-hidden px-3 sm:px-6 lg:px-8">
+      <div id="fastRailTrack" class="rail-track pb-2"></div>
+    </div>
+  </section>
+
+  <!-- Compact Filterable Property Grid -->
+  <section id="properties" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.2em] text-champagne font-semibold">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span data-i18n="gridTitle">Available Residences</span>
+      </div>
+
+      <!-- Mode, Flash Filter & Sort Controls -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div id="modeTabs" class="inline-flex flex-wrap bg-slateLuxury p-1 rounded-xl border border-white/10">
+          <button type="button" data-mode="All" class="mode-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-champagne text-obsidian cursor-pointer" data-i18n="modeAll">All</button>
+          <button type="button" data-mode="Buy" class="mode-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-gray-300 hover:text-white cursor-pointer" data-i18n="navBuy">Buy</button>
+          <button type="button" data-mode="Rent" class="mode-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-gray-300 hover:text-white cursor-pointer" data-i18n="navRent">Rent</button>
+          <button type="button" data-mode="Off-Plan" class="mode-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-gray-300 hover:text-white cursor-pointer" data-i18n="navOffPlan">Off-Plan</button>
+        </div>
+
+        <button type="button" id="flashChipBtn" class="px-3.5 py-2 rounded-xl bg-slateLuxury border border-white/15 hover:border-emerald-400/60 text-xs sm:text-sm font-semibold text-emerald-300 transition cursor-pointer" data-i18n="flashChip">
+          ⚡ Turbo / Flash
+        </button>
+
+        <select id="sortSelect" aria-label="Sort Properties" class="bg-slateLuxury border border-white/15 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-gray-200 focus:outline-none focus:border-champagne">
+          <option value="featured" data-i18n="sortFeatured">Sort: Fast-Moving First</option>
+          <option value="price-asc" data-i18n="sortPriceAsc">Price: Low to High</option>
+          <option value="price-desc" data-i18n="sortPriceDesc">Price: High to Low</option>
+          <option value="roi-desc" data-i18n="sortRoi">Highest ROI Yield</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="propertyGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7"></div>
+
+    <div id="emptyState" class="hidden text-center py-16 bg-slateLuxury/50 border border-white/10 rounded-3xl mt-6">
+      <p class="font-display text-2xl text-white" data-i18n="emptyTitle">No matching properties found</p>
+      <p class="text-sm text-gray-400 mt-1" data-i18n="emptySub">Try resetting your search filters or budget range.</p>
+      <button type="button" id="resetFiltersBtn" class="mt-5 px-5 py-2.5 rounded-xl bg-champagne text-obsidian font-semibold text-sm hover:brightness-110 transition cursor-pointer" data-i18n="resetBtn">
+        Reset Filters
+      </button>
+    </div>
+  </section>
+
+  <!-- Neighborhood Highlights -->
+  <section id="neighborhoods" class="py-16 bg-slateLuxury/45 border-y border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs uppercase tracking-[0.22em] text-champagne font-semibold" data-i18n="distEyebrow">Prime Corridors</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-semibold text-white mt-1" data-i18n="distTitle">High-Growth Districts</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-3xl bg-obsidian/80 border border-white/10 p-6 hover:border-champagne/50 transition">
+          <div class="text-xs text-champagne font-semibold uppercase tracking-wider" data-i18n="dist1Loc">Erbil • Empire World</div>
+          <h3 class="font-display text-2xl text-white mt-1" data-i18n="dist1Title">Skyline Diplomatic Villas</h3>
+          <p class="text-sm text-gray-400 mt-2" data-i18n="dist1Desc">Gated smart compounds with private helipad access, low tax exposure, and rapid capital appreciation.</p>
+          <div class="mt-4 flex items-center justify-between text-xs text-gray-300 border-t border-white/10 pt-3">
+            <span><span data-i18n="avgYield">Avg Yield:</span> <strong class="text-emerald-400">8.9%</strong></span>
+            <span data-i18n="dist1Offers">14 Active Offers</span>
+          </div>
+        </div>
+        <div class="rounded-3xl bg-obsidian/80 border border-white/10 p-6 hover:border-champagne/50 transition">
+          <div class="text-xs text-champagne font-semibold uppercase tracking-wider" data-i18n="dist2Loc">Dubai • Palm &amp; Harbour</div>
+          <h3 class="font-display text-2xl text-white mt-1" data-i18n="dist2Title">Branded Waterfront Penthouses</h3>
+          <p class="text-sm text-gray-400 mt-2" data-i18n="dist2Desc">Post-handover payment plans, private yacht berths, and ultra-liquid international resale demand.</p>
+          <div class="mt-4 flex items-center justify-between text-xs text-gray-300 border-t border-white/10 pt-3">
+            <span><span data-i18n="avgYield">Avg Yield:</span> <strong class="text-emerald-400">7.8%</strong></span>
+            <span data-i18n="dist2Offers">29 Active Offers</span>
+          </div>
+        </div>
+        <div class="rounded-3xl bg-obsidian/80 border border-white/10 p-6 hover:border-champagne/50 transition">
+          <div class="text-xs text-champagne font-semibold uppercase tracking-wider" data-i18n="dist3Loc">Mediterranean • Riviera</div>
+          <h3 class="font-display text-2xl text-white mt-1" data-i18n="dist3Title">Cliffside Architectural Estates</h3>
+          <p class="text-sm text-gray-400 mt-2" data-i18n="dist3Desc">Cantilevered infinity pools, geothermal climate systems, and scarce coastal zoning.</p>
+          <div class="mt-4 flex items-center justify-between text-xs text-gray-300 border-t border-white/10 pt-3">
+            <span><span data-i18n="avgYield">Avg Yield:</span> <strong class="text-emerald-400">6.6%</strong></span>
+            <span data-i18n="dist3Offers">9 Active Offers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advisor Contact & Offer Concierge -->
+  <section id="contact" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-gradient-to-br from-slateLuxury via-[#141923] to-obsidian border border-champagne/25 p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-4">
+        <span class="text-xs uppercase tracking-[0.22em] text-champagne font-semibold" data-i18n="conciergeEyebrow">Private Desk</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-semibold text-white" data-i18n="conciergeTitle">Lock a Fast-Moving Offer Before Allocation Closes</h2>
+        <p class="text-gray-300 text-sm sm:text-base leading-relaxed" data-i18n="conciergeDesc">
+          Our senior acquisition directors arrange live 4K camera inspections, escrow verification, and priority developer pricing within 15 minutes.
+        </p>
+        <div class="flex flex-wrap gap-6 pt-2 text-sm text-gray-300">
+          <div><span class="text-champagne font-semibold" data-i18n="advisor1Name">Elena Vance</span> • <span data-i18n="advisor1Role">Managing Partner</span></div>
+          <div><span class="text-champagne font-semibold" data-i18n="advisor2Name">Tariq Al-Mansoor</span> • <span data-i18n="advisor2Role">MENA &amp; Gulf Desk</span></div>
+          <a href="mailto:kurdistanlandexchange@gmail.com" class="text-goldBright hover:underline font-medium">kurdistanlandexchange@gmail.com</a>
+        </div>
+      </div>
+
+      <form id="conciergeForm" class="space-y-4 bg-obsidian/70 border border-white/10 rounded-2xl p-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input required type="text" id="conciergeName" data-i18n-placeholder="formName" placeholder="Your Full Name" class="bg-slateLuxury border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne" />
+          <input required type="email" id="conciergeContact" data-i18n-placeholder="formContact" placeholder="Email or WhatsApp" class="bg-slateLuxury border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne" />
+        </div>
+        <select id="conciergeProperty" class="w-full bg-slateLuxury border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne"></select>
+        <textarea rows="3" id="conciergeNotes" data-i18n-placeholder="formNotes" placeholder="Preferred tour time, financing structure, or offer notes..." class="w-full bg-slateLuxury border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne"></textarea>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-champagne to-goldBright text-obsidian font-semibold text-sm hover:brightness-110 transition shadow-glowGold cursor-pointer" data-i18n="formSubmit">
+          Request Priority Offer &amp; Tour
+        </button>
+  <!-- Footer with Minimal Contact & Clickable Brand Logo Admin Trigger -->
+  <footer class="border-t border-white/10 py-8 text-xs text-gray-400">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2.5 text-sm text-gray-300">
+        <span class="text-gray-400">email :</span>
+        <a href="mailto:kurdistanlandexchange@gmail.com" class="text-champagne hover:underline font-medium">kurdistanlandexchange@gmail.com</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="hidden md:inline text-gray-500" data-i18n="footerNote">Real-time luxury property showcase • Demo pricing &amp; illustrative yield metrics • Google Sites compatible</span>
+        <!-- Small clickable BZK brand emblem with Kurdistan sun/flag accent to open Admin Console -->
+        <button
+          type="button"
+          id="openAdminBtn"
+          aria-label="Workspace emblem"
+          title="BZK"
+          class="group relative w-8 h-8 rounded-lg bg-slateLuxury border border-white/15 hover:border-champagne/70 flex items-center justify-center transition cursor-pointer overflow-hidden"
+        >
+          <span class="font-display font-bold text-sm text-champagne group-hover:text-goldBright transition">B</span>
+          <span class="absolute bottom-0.5 end-0.5 w-2 h-2 rounded-full bg-[#eab308] ring-1 ring-obsidian"></span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Property Detail & 4K Tour / Mortgage Modal -->
+  <div id="propertyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="bg-slateLuxury border border-champagne/30 rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="relative h-64 sm:h-80 img-fallback-bg">
+        <img id="modalImg" src="" alt="" onerror="this.style.opacity='0'" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slateLuxury via-transparent to-black/40"></div>
+        <button type="button" id="closeModalBtn" aria-label="Close modal" class="absolute top-4 end-4 w-10 h-10 rounded-full bg-obsidian/80 border border-white/20 text-white flex items-center justify-center hover:border-champagne cursor-pointer">✕</button>
+        <div class="absolute bottom-4 start-6 end-6 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span id="modalBadge" class="px-3 py-1 rounded-full bg-champagne text-obsidian text-xs font-bold uppercase"></span>
+            <h3 id="modalTitle" class="font-display text-3xl sm:text-4xl text-white mt-1"></h3>
+            <p id="modalLocation" class="text-sm text-gray-300"></p>
+          </div>
+          <div id="modalPrice" class="text-2xl sm:text-3xl font-bold text-goldBright"></div>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <!-- Tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
+          <button type="button" data-tab="overview" class="modal-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-champagne text-obsidian cursor-pointer" data-i18n="tabOverview">Overview &amp; 4K Tour</button>
+          <button type="button" data-tab="floorplan" class="modal-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian text-gray-300 hover:text-white cursor-pointer" data-i18n="tabFloorplan">Floorplan Specs</button>
+          <button type="button" data-tab="mortgage" class="modal-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian text-gray-300 hover:text-white cursor-pointer" data-i18n="tabMortgage">Payment Estimator</button>
+        </div>
+
+        <div id="tab-overview" class="tab-panel space-y-4">
+          <p id="modalDesc" class="text-sm sm:text-base text-gray-300 leading-relaxed"></p>
+          <div id="modalStats" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+          <div id="modalTags" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="tab-floorplan" class="tab-panel hidden space-y-4">
+          <div class="rounded-2xl bg-obsidian border border-white/10 p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-sm font-semibold text-champagne" data-i18n="blueprintTitle">Interactive Architectural Blueprint (Vector)</span>
+              <span id="modalSqftLabel" class="text-xs text-gray-400"></span>
+            </div>
+            <svg viewBox="0 0 600 240" class="w-full h-auto rounded-xl bg-[#0c1017] border border-white/10">
+              <rect x="24" y="24" width="330" height="192" rx="8" fill="none" stroke="#d4af6a" stroke-width="2" />
+              <rect x="354" y="24" width="222" height="115" rx="8" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 4" />
+              <rect x="354" y="139" width="222" height="77" rx="8" fill="none" stroke="#34d399" stroke-width="1.5" />
+              <text x="189" y="125" text-anchor="middle" fill="#f3f4f6" font-size="15" data-i18n="roomSalon">Grand Salon &amp; Dining</text>
+              <text x="465" y="86" text-anchor="middle" fill="#d4af6a" font-size="14" data-i18n="roomSuite">Primary Suite</text>
+              <text x="465" y="182" text-anchor="middle" fill="#34d399" font-size="13" data-i18n="roomTerrace">Infinity Terrace</text>
+            </svg>
+          </div>
+        </div>
+
+        <div id="tab-mortgage" class="tab-panel hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-obsidian p-5 rounded-2xl border border-white/10">
+            <div>
+              <label for="downPaymentRange" class="text-xs text-gray-400" data-i18n="downPaymentLabel">Down Payment (%)</label>
+              <input id="downPaymentRange" type="range" min="10" max="60" value="25" class="w-full accent-champagne mt-2" />
+              <div id="downPaymentValue" class="text-sm font-semibold text-champagne mt-1">25%</div>
+            </div>
+            <div>
+              <label for="termRange" class="text-xs text-gray-400" data-i18n="termLabel">Term (Years)</label>
+              <input id="termRange" type="range" min="5" max="30" value="20" class="w-full accent-champagne mt-2" />
+              <div id="termValue" class="text-sm font-semibold text-champagne mt-1">20 Years</div>
+            </div>
+            <div>
+              <label for="rateRange" class="text-xs text-gray-400" data-i18n="rateLabel">Est. Rate (%)</label>
+              <input id="rateRange" type="range" min="2.5" max="9" step="0.5" value="4.5" class="w-full accent-champagne mt-2" />
+              <div id="rateValue" class="text-sm font-semibold text-champagne mt-1">4.5%</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-4 bg-champagne/10 border border-champagne/30 rounded-2xl p-5">
+            <div>
+              <div class="text-xs uppercase tracking-wider text-champagne" data-i18n="monthlyEstimateLabel">Estimated Monthly Payment</div>
+              <div id="monthlyEstimate" class="text-3xl font-bold text-white mt-1">$0 / mo</div>
+            </div>
+            <button type="button" id="modalLockBtn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-champagne to-goldBright text-obsidian font-semibold text-sm hover:brightness-110 transition cursor-pointer" data-i18n="lockOfferNow">
+              Lock Offer Now
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+          <button type="button" id="modalSaveBtn" class="px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 hover:border-champagne text-sm font-medium text-white transition cursor-pointer">
+            Save to Favorites
+          </button>
+          <div class="flex gap-3">
+            <button type="button" id="modalBookTourBtn" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-semibold text-white transition cursor-pointer" data-i18n="bookTourBtn">
+              Book 4K Tour
+            </button>
+            <button type="button" id="modalLockOfferBtn" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-champagne to-goldBright text-obsidian text-sm font-semibold shadow-glowGold hover:brightness-110 transition cursor-pointer" data-i18n="lockOfferBtn">
+              Lock Offer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Favorites Drawer -->
+  <div id="savedDrawer" class="fixed inset-0 z-50 hidden justify-end bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-slateLuxury border-s border-champagne/25 h-full p-6 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <h3 class="font-display text-2xl text-white" data-i18n="savedTitle">Saved Portfolio</h3>
+          <button type="button" id="closeDrawerBtn" class="w-9 h-9 rounded-full bg-obsidian border border-white/15 text-gray-300 hover:text-white cursor-pointer">✕</button>
+        </div>
+        <div id="savedList" class="mt-5 space-y-3"></div>
+      </div>
+      <div class="pt-4 border-t border-white/10 text-xs text-gray-400" data-i18n="savedTip">
+        Tip: Lock any saved property to reserve a 24-hour priority allocation window.
+      </div>
+    </div>
+  </div>
+
+  <!-- Open Account Modal -->
+  <div id="accountModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="bg-slateLuxury border border-champagne/35 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-champagne font-semibold" data-i18n="accountEyebrow">Investor &amp; Buyer Portal</span>
+          <h3 class="font-display text-3xl text-white" data-i18n="accountTitle">Open Account</h3>
+        </div>
+        <button type="button" id="closeAccountBtn" class="w-9 h-9 rounded-full bg-obsidian border border-white/15 text-gray-300 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form id="accountForm" class="space-y-4">
+        <div>
+          <label class="block text-xs text-gray-400 mb-1" data-i18n="formName">Your Full Name</label>
+          <input required type="text" id="accountName" class="w-full bg-obsidian border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1" data-i18n="accountEmailLabel">Account Email</label>
+          <input required type="email" id="accountEmail" value="kurdistanlandexchange@gmail.com" class="w-full bg-obsidian border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1" data-i18n="accountRoleLabel">Account Type</label>
+            <select id="accountRole" class="w-full bg-obsidian border border-white/10 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-champagne">
+              <option value="Investor" data-i18n="roleInvestor">Property Investor</option>
+              <option value="Buyer" data-i18n="roleBuyer">Home Buyer</option>
+              <option value="Broker" data-i18n="roleBroker">Partner Broker</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1" data-i18n="accountCurrencyLabel">Preferred Currency</label>
+            <select id="accountCurrency" class="w-full bg-obsidian border border-white/10 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-champagne">
+              <option value="USD">USD ($)</option>
+              <option value="IQD">IQD (د.ع)</option>
+              <option value="AED">AED (د.إ)</option>
+              <option value="EUR">EUR (€)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-champagne to-goldBright text-obsidian font-semibold text-sm hover:brightness-110 transition cursor-pointer" data-i18n="accountSubmit">
+          Create BZK Account
+        </button>
+      </form>
+      <div class="text-xs text-gray-400 border-t border-white/10 pt-3 flex items-center justify-between">
+        <span data-i18n="supportDesk">Support Desk:</span>
+        <a href="mailto:kurdistanlandexchange@gmail.com" class="text-champagne hover:underline">kurdistanlandexchange@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kurdistan Flag Admin Side Console Modal -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="bg-slateLuxury border border-champagne/40 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div class="flex items-center gap-3">
+          <svg class="w-9 h-6 rounded shadow shrink-0" viewBox="0 0 36 24" aria-hidden="true">
+            <rect width="36" height="8" y="0" fill="#d92b2b" />
+            <rect width="36" height="8" y="8" fill="#ffffff" />
+            <rect width="36" height="8" y="16" fill="#278a43" />
+            <circle cx="18" cy="12" r="4.1" fill="#eab308" />
+          </svg>
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-champagne font-semibold" data-i18n="adminEyebrow">Kurdistan Land Exchange • Admin Side</span>
+            <h3 class="font-display text-3xl text-white" data-i18n="adminTitle">Offer Velocity &amp; Allocation Console</h3>
+          </div>
+        </div>
+        <button type="button" id="closeAdminBtn" class="w-9 h-9 rounded-full bg-obsidian border border-white/15 text-gray-300 hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-obsidian rounded-2xl p-4 border border-white/10">
+          <div class="text-xs text-gray-400" data-i18n="adminEmailLabel">Official Admin Email</div>
+          <div class="text-sm font-semibold text-champagne mt-1 break-all">kurdistanlandexchange@gmail.com</div>
+        </div>
+        <div class="bg-obsidian rounded-2xl p-4 border border-white/10">
+          <div class="text-xs text-gray-400" data-i18n="adminFlashCount">Active Flash Offers</div>
+          <div id="adminFlashCountVal" class="text-2xl font-bold text-emerald-400 mt-0.5">0</div>
+        </div>
+        <div class="bg-obsidian rounded-2xl p-4 border border-white/10">
+          <div class="text-xs text-gray-400" data-i18n="adminInquiryCount">Locked Inquiries</div>
+          <div id="adminInquiryCountVal" class="text-2xl font-bold text-white mt-0.5">0</div>
+        </div>
+      </div>
+
+      <!-- Quick Add Offer Form -->
+      <form id="adminAddOfferForm" class="bg-obsidian/80 border border-white/10 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <input required type="text" id="adminOfferTitle" placeholder="Offer Title (EN)" class="bg-slateLuxury border border-white/10 rounded-xl px-3 py-2 text-sm text-white" />
+        <input required type="text" id="adminOfferLoc" placeholder="Location (e.g. Erbil)" class="bg-slateLuxury border border-white/10 rounded-xl px-3 py-2 text-sm text-white" />
+        <input required type="number" id="adminOfferPrice" min="50000" step="10000" placeholder="Price USD" class="bg-slateLuxury border border-white/10 rounded-xl px-3 py-2 text-sm text-white" />
+        <button type="submit" class="rounded-xl bg-gradient-to-r from-champagne to-goldBright text-obsidian font-semibold text-sm py-2 px-3 cursor-pointer" data-i18n="adminAddBtn">+ Add Live Offer</button>
+      </form>
+
+      <!-- Manage Offers List -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs uppercase tracking-wider text-gray-400 font-semibold" data-i18n="adminOffersHeading">Live Inventory Controls</div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="adminClearInquiriesBtn" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-gray-300 cursor-pointer">Clear Log</button>
+            <button type="button" id="adminResetDemoBtn" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-[11px] text-rose-300 cursor-pointer">Reset Demo</button>
+          </div>
+        </div>
+        <div id="adminOffersList" class="space-y-2"></div>
+      </div>
+
+      <!-- Locked Inquiries Log -->
+      <div class="space-y-2.5">
+        <div class="text-xs uppercase tracking-wider text-gray-400 font-semibold" data-i18n="adminLogHeading">Recent Offer Lock &amp; Tour Inquiries</div>
+        <div id="adminInquiryLog" class="space-y-2 text-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 end-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 bg-slateLuxury border border-champagne/50 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toastText">Updated</span>
+  </div>
+
+  <script>
+    // Complete trilingual UI dictionary (EN, CKB / Kurdish Sorani, AR / Arabic)
+    const I18N = {
+      en: {
+        dir: 'ltr',
+        pageTitle: 'BZK — Real Estate & Fast-Moving Offers',
+        brandSub: 'Estates & Offers',
+        navBuy: 'Buy',
+        navRent: 'Rent',
+        navOffPlan: 'Off-Plan',
+        navFastOffers: 'Fast Offers',
+        navDistricts: 'Neighborhoods',
+        navAdvisors: 'Advisors',
+        savedLabel: 'Saved',
+        openAccountBtn: 'Open Account',
+        tourCta: 'Private Tour',
+        heroBadge: 'Curated Portfolio • Real-Time Deal Velocity',
+        heroTitleLine1: 'Architectural Living.',
+        heroTitleLine2: 'Fast-Moving Offers.',
+        heroSubtitle: 'Explore verified penthouses, waterfront estates, and zero-commission off-plan releases with live countdown allocations, instant walkthroughs, and transparent yield analytics.',
+        searchLocationLabel: 'Location or Project',
+        searchLocationPlaceholder: 'Erbil Empire, Dubai Marina, Palm...',
+        searchTypeLabel: 'Property Type',
+        typeAll: 'All Types',
+        typeVilla: 'Villa',
+        typePenthouse: 'Penthouse',
+        typeSky: 'Sky Residence',
+        typeTownhouse: 'Townhouse',
+        searchBudgetLabel: 'Max Budget (USD)',
+        budgetAny: 'Any Budget',
+        budget15: 'Up to $1.5M',
+        budget35: 'Up to $3.5M',
+        budget75: 'Up to $7.5M',
+        searchBtn: 'Search Deals',
+        kpi1Val: 'Spatial HDR',
+        kpi1: 'Interactive Spatial Tours',
+        kpi2Val: '0% Comm.',
+        kpi2: 'Direct Developer Allocations',
+        kpi3Val: '8.4% Avg',
+        kpi3: 'Projected Annual Net ROI',
+        kpi4Val: '24/7 Live',
+        kpi4: 'Instant Offer Lock Desk',
+        fastEyebrow: 'High-Velocity Allocation Stage',
+        fastTitle: 'Hot & Fast-Moving Offers',
+        fastSubtitle: 'Live center-stage deal rail — hover any offer to pause, or accelerate up to 4x.',
+        pauseMotion: 'Pause Motion',
+        resumeMotion: 'Resume Motion',
+        speedLabel: 'Speed',
+        gridEyebrow: 'Curated Collection',
+        gridTitle: 'Available Residences',
+        modeAll: 'All',
+        flashChip: '⚡ Turbo / Flash',
+        sortFeatured: 'Sort: Fast-Moving First',
+        sortPriceAsc: 'Price: Low to High',
+        sortPriceDesc: 'Price: High to Low',
+        sortRoi: 'Highest ROI Yield',
+        emptyTitle: 'No matching properties found',
+        emptySub: 'Try resetting your search filters or budget range.',
+        resetBtn: 'Reset Filters',
+        distEyebrow: 'Prime Corridors',
+        distTitle: 'High-Growth Districts',
+        avgYield: 'Avg Yield:',
+        dist1Loc: 'Erbil • Empire World',
+        dist1Title: 'Skyline Diplomatic Villas',
+        dist1Desc: 'Gated smart compounds with private helipad access, low tax exposure, and rapid capital appreciation.',
+        dist1Offers: '14 Active Offers',
+        dist2Loc: 'Dubai • Palm & Harbour',
+        dist2Title: 'Branded Waterfront Penthouses',
+        dist2Desc: 'Post-handover payment plans, private yacht berths, and ultra-liquid international resale demand.',
+        dist2Offers: '29 Active Offers',
+        dist3Loc: 'Mediterranean • Riviera',
+        dist3Title: 'Cliffside Architectural Estates',
+        dist3Desc: 'Cantilevered infinity pools, geothermal climate systems, and scarce coastal zoning.',
+        dist3Offers: '9 Active Offers',
+        conciergeEyebrow: 'Private Desk',
+        conciergeTitle: 'Lock a Fast-Moving Offer Before Allocation Closes',
+        conciergeDesc: 'Our senior acquisition directors arrange live camera inspections, escrow verification, and priority developer pricing within 15 minutes.',
+        advisor1Name: 'Elena Vance',
+        advisor1Role: 'Managing Partner',
+        advisor2Name: 'Tariq Al-Mansoor',
+        advisor2Role: 'MENA & Gulf Desk',
+        formName: 'Your Full Name',
+        formContact: 'Email or WhatsApp',
+        formNotes: 'Preferred tour time, financing structure, or offer notes...',
+        formSubmit: 'Request Priority Offer & Tour',
+        footerNote: 'Real-time luxury property showcase • Demo pricing & illustrative yield metrics • Google Sites compatible',
+        adminBtn: 'Admin Side',
+        tabOverview: 'Overview & Tour',
+        tabFloorplan: 'Floorplan Specs',
+        tabMortgage: 'Payment Estimator',
+        blueprintTitle: 'Interactive Architectural Blueprint (Vector)',
+        roomSalon: 'Grand Salon & Dining',
+        roomSuite: 'Primary Suite',
+        roomTerrace: 'Infinity Terrace',
+        downPaymentLabel: 'Down Payment (%)',
+        termLabel: 'Term (Years)',
+        yearsSuffix: 'Years',
+        rateLabel: 'Est. Rate (%)',
+        monthlyEstimateLabel: 'Estimated Monthly Payment',
+        perMonth: '/ mo',
+        perYear: '/ yr',
+        lockOfferNow: 'Lock Offer Now',
+        saveFav: 'Save to Favorites',
+        savedFav: 'Saved in Portfolio ✓',
+        bookTourBtn: 'Book Tour',
+        lockOfferBtn: 'Lock Offer',
+        inspect4kBtn: 'Inspect Property',
+        bedsLabel: 'Beds',
+        bathsLabel: 'Baths',
+        sqftLabel: 'Sq Ft',
+        roiLabel: 'Est. ROI',
+        savedTitle: 'Saved Portfolio',
+        savedEmpty: 'No saved residences yet. Tap the heart icon on any card.',
+        savedTip: 'Tip: Lock any saved property to reserve a 24-hour priority allocation window.',
+        openBtn: 'Open',
+        removeBtn: 'Remove',
+        accountEyebrow: 'Investor & Buyer Portal',
+        accountTitle: 'Open Account',
+        accountEmailLabel: 'Account Email',
+        accountRoleLabel: 'Account Type',
+        roleInvestor: 'Property Investor',
+        roleBuyer: 'Home Buyer',
+        roleBroker: 'Partner Broker',
+        accountCurrencyLabel: 'Preferred Currency',
+        accountSubmit: 'Create BZK Account',
+        supportDesk: 'Support Desk:',
+        adminEyebrow: 'Kurdistan Land Exchange • Admin Side',
+        adminTitle: 'Offer Velocity & Allocation Console',
+        adminEmailLabel: 'Official Admin Email',
+        adminFlashCount: 'Active Flash Offers',
+        adminInquiryCount: 'Locked Inquiries',
+        adminAddBtn: '+ Add Live Offer',
+        adminOffersHeading: 'Live Inventory Controls',
+        adminLogHeading: 'Recent Offer Lock & Tour Inquiries',
+        adminNoInquiries: 'No inquiries logged yet.',
+        toggleFlash: 'Toggle Flash',
+        toastSaved: 'Saved to your portfolio',
+        toastRemoved: 'Removed from saved portfolio',
+        toastLock: 'Priority 24h offer lock started for',
+        toastConcierge: 'Request sent to kurdistanlandexchange@gmail.com',
+        toastAccount: 'Account registered for',
+        toastOfferAdded: 'Added live offer to motion rail',
+        toastCurrency: 'Currency switched to',
+        toastSpeed: 'Offer velocity set to'
+      },
+      ckb: {
+        dir: 'rtl',
+        pageTitle: 'BZK — خانووبەرە و ئۆفەرە خێراکان',
+        brandSub: 'خانووبەرە و ئۆفەر',
+        navBuy: 'کڕین',
+        navRent: 'کرێ',
+        navOffPlan: 'پێش تەواوبوون',
+        navFastOffers: 'ئۆفەرە خێراکان',
+        navDistricts: 'گەڕەکەکان',
+        navAdvisors: 'ڕاوێژکاران',
+        savedLabel: 'پاشەکەوت',
+        openAccountBtn: 'کردنەوەی هەژمار',
+        tourCta: 'گەشتی تایبەت',
+        heroBadge: 'پۆرتفۆلیۆی HDR • خێرایی ڕاستەوخۆی گرێبەست',
+        heroTitleLine1: 'ژیانی تەلارسازی.',
+        heroTitleLine2: 'ئۆفەرە خێراکان.',
+        heroSubtitle: 'پێنتهاوس و ڤێلای کەناراویی دڵنیاکراو و پڕۆژەکانی بێ عموولە بدۆزەرەوە بە کاتژمێری تەرخانکردن و گەشتی دەستبەجێ.',
+        searchLocationLabel: 'شوێن یان پڕۆژە',
+        searchLocationPlaceholder: 'ئیمپایەر هەولێر، دوبەی مارینا، پاڵم...',
+        searchTypeLabel: 'جۆری موڵک',
+        typeAll: 'هەموو جۆرەکان',
+        typeVilla: 'ڤێلا',
+        typePenthouse: 'پێنتهاوس',
+        typeSky: 'نیشتەجێی ئاسمانی',
+        typeTownhouse: 'تاونهاوس',
+        searchBudgetLabel: 'زۆرترین بودجە (USD)',
+        budgetAny: 'هەر بودجەیەک',
+        budget15: 'تا $1.5M',
+        budget35: 'تا $3.5M',
+        budget75: 'تا $7.5M',
+        searchBtn: 'گەڕان بۆ ئۆفەر',
+        kpi1Val: 'HDR کارلێکی',
+        kpi1: 'گەشتی کارلێکی موڵک',
+        kpi2Val: '0% عموولە',
+        kpi2: 'تەرخانکردنی ڕاستەوخۆی پەرەپێدەر',
+        kpi3Val: '8.4% ناوەند',
+        kpi3: 'داهاتی ساڵانەی چاوەڕوانکراو',
+        kpi4Val: '24/7 ڕاستەوخۆ',
+        kpi4: 'مێزی قفڵکردنی دەستبەجێی ئۆفەر',
+        fastEyebrow: 'سەکۆی تەرخانکردنی خێرا',
+        fastTitle: 'ئۆفەرە گەرم و خێراکان',
+        fastSubtitle: 'هێڵی ڕاستەوخۆی ئۆفەرەکان لە ناوەڕاستی شاشە — ماوس ببە بۆ وەستان یان خێراکردن تا 4x.',
+        pauseMotion: 'وەستاندنی جووڵە',
+        resumeMotion: 'بەردەوامبوونی جووڵە',
+        speedLabel: 'خێرایی',
+        gridEyebrow: 'کۆکراوەی هەڵبژێردراو',
+        gridTitle: 'موڵکە بەردەستەکان',
+        modeAll: 'هەموو',
+        flashChip: '⚡ تۆربۆ / خێرا',
+        sortFeatured: 'ڕیزکردن: خێراترین یەکەم',
+        sortPriceAsc: 'نرخ: لە کەمەوە بۆ زۆر',
+        sortPriceDesc: 'نرخ: لە زۆرەوە بۆ کەم',
+        sortRoi: 'بەرزترین داهاتی ROI',
+        emptyTitle: 'هیچ موڵکێک نەدۆزرایەوە',
+        emptySub: 'فلتەرەکان یان مەودای بودجە ڕێکبخەرەوە.',
+        resetBtn: 'سڕینەوەی فلتەرەکان',
+        distEyebrow: 'ناوچە سەرەکییەکان',
+        distTitle: 'گەڕەکە خێرا گەشەسەندووەکان',
+        avgYield: 'ناوەندی داهات:',
+        dist1Loc: 'هەولێر • ئیمپایەر وۆرڵد',
+        dist1Title: 'ڤێلا دیپلۆماسییەکانی سکایلاین',
+        dist1Desc: 'کۆمەڵگەی زیرەک و پارێزراو بە هێلیکۆپتەر، باجی کەم و بەرزبوونەوەی خێرای نرخ.',
+        dist1Offers: '14 ئۆفەری چالاک',
+        dist2Loc: 'دوبەی • پاڵم و هاربەر',
+        dist2Title: 'پێنتهاوسی کەناراویی براند',
+        dist2Desc: 'پلانی پارەدانی دوای ڕادەستکردن، بەندەری یەختی تایبەت و بازاڕی خێرای فرۆشتنەوە.',
+        dist2Offers: '29 ئۆفەری چالاک',
+        dist3Loc: 'دەریای ناوەڕاست • ڕیڤیێرا',
+        dist3Title: 'کۆشکی شاخاوی تەلارسازی',
+        dist3Desc: 'مەلەوانگەی بێکۆتا، سیستەمی گەرمی جیۆتێرمال و زەوی کەناراویی دەگمەن.',
+        dist3Offers: '9 ئۆفەری چالاک',
+        conciergeEyebrow: 'مێزی تایبەت',
+        conciergeTitle: 'ئۆفەرێکی خێرا قفڵ بکە پێش تەواوبوونی پشک',
+        conciergeDesc: 'بەڕێوەبەرانی کڕین لە ماوەی 15 خولەکدا پشکنینی ڕاستەوخۆ و دڵنیایی گرێبەست ڕێکدەخەن.',
+        advisor1Name: 'ئێلێنا ڤانس',
+        advisor1Role: 'هاوبەشی بەڕێوەبەر',
+        advisor2Name: 'تاریق ئەلمەنسوور',
+        advisor2Role: 'مێزی ڕۆژهەڵاتی ناوەڕاست و کەنداو',
+        formName: 'ناوی تەواوت',
+        formContact: 'ئیمەیڵ یان واتسئەپ',
+        formNotes: 'کاتی گونجاوی گەشت، شێوازی پارەدان یان تێبینی...',
+        formSubmit: 'داوای ئۆفەری لەپێشینە و گەشت بکە',
+        footerNote: 'نمایشی ڕاستەوخۆی خانووبەرە • نرخەکان بۆ نموونەن • گونجاو بۆ گووگڵ سایتس',
+        adminBtn: 'بەشی ئەدمین',
+        tabOverview: 'پوختە و گەشت',
+        tabFloorplan: 'نەخشەی نهۆم',
+        tabMortgage: 'خەمڵاندنی قیست',
+        blueprintTitle: 'نەخشەی تەلارسازی کارلێکی',
+        roomSalon: 'هۆڵی سەرەکی و نانخواردن',
+        roomSuite: 'ژووری سەرەکی',
+        roomTerrace: 'تراسەی بێکۆتا',
+        downPaymentLabel: 'پێشەکی (%)',
+        termLabel: 'ماوە (ساڵ)',
+        yearsSuffix: 'ساڵ',
+        rateLabel: 'ڕێژەی خەمڵێنراو (%)',
+        monthlyEstimateLabel: 'قیستی مانگانەی خەمڵێنراو',
+        perMonth: '/ مانگ',
+        perYear: '/ ساڵ',
+        lockOfferNow: 'ئێستا ئۆفەر قفڵ بکە',
+        saveFav: 'پاشەکەوتکردن لە دڵخوازەکان',
+        savedFav: 'لە پۆرتفۆلیۆ پاشەکەوت کرا ✓',
+        bookTourBtn: 'حجزکردنی گەشت',
+        lockOfferBtn: 'قفڵکردنی ئۆفەر',
+        inspect4kBtn: 'پشکنینی موڵک',
+        bedsLabel: 'ژوور',
+        bathsLabel: 'حەمام',
+        sqftLabel: 'پێ چوارگۆشە',
+        roiLabel: 'داهاتی ROI',
+        savedTitle: 'پۆرتفۆلیۆی پاشەکەوتکراو',
+        savedEmpty: 'هیچ موڵکێک پاشەکەوت نەکراوە.',
+        savedTip: 'تێبینی: هەر موڵکێک قفڵ بکەیت بۆ 24 کاتژمێر پشکی لەپێشینە دەپارێزرێت.',
+        openBtn: 'کردنەوە',
+        removeBtn: 'سڕینەوە',
+        accountEyebrow: 'پۆرتاڵی وەبەرهێنەر و کڕیار',
+        accountTitle: 'کردنەوەی هەژمار',
+        accountEmailLabel: 'ئیمەیڵی هەژمار',
+        accountRoleLabel: 'جۆری هەژمار',
+        roleInvestor: 'وەبەرهێنەر',
+        roleBuyer: 'کڕیاری خانوو',
+        roleBroker: 'بریکار / هاوبەش',
+        accountCurrencyLabel: 'دراوی دڵخواز',
+        accountSubmit: 'دروستکردنی هەژماری BZK',
+        supportDesk: 'مێزی پشتیوانی:',
+        adminEyebrow: 'ئاڵوگۆڕی زەوی کوردستان • بەشی ئەدمین',
+        adminTitle: 'کۆنتڕۆڵی خێرایی ئۆفەر و تەرخانکردن',
+        adminEmailLabel: 'ئیمەیڵی فەرمی ئەدمین',
+        adminFlashCount: 'ئۆفەرە خێرا چالاکەکان',
+        adminInquiryCount: 'داواکارییە قفڵکراوەکان',
+        adminAddBtn: '+ زیادکردنی ئۆفەر',
+        adminOffersHeading: 'کۆنتڕۆڵی موڵکە چالاکەکان',
+        adminLogHeading: 'تۆماری دوایین داواکارییەکان',
+        adminNoInquiries: 'هیچ داواکارییەک تۆمار نەکراوە.',
+        toggleFlash: 'گۆڕینی فلاش',
+        toastSaved: 'لە پۆرتفۆلیۆ پاشەکەوت کرا',
+        toastRemoved: 'لە پۆرتفۆلیۆ لابرا',
+        toastLock: 'قفڵکردنی 24 کاتژمێری دەستی پێکرد بۆ',
+        toastConcierge: 'داواکاری نێردرا بۆ kurdistanlandexchange@gmail.com',
+        toastAccount: 'هەژمار تۆمار کرا بۆ',
+        toastOfferAdded: 'ئۆفەری نوێ زیاد کرا بۆ هێڵی جووڵە',
+        toastCurrency: 'دراو گۆڕدرا بۆ',
+        toastSpeed: 'خێرایی ئۆفەر گۆڕدرا بۆ'
+      },
+      ar: {
+        dir: 'rtl',
+        pageTitle: 'BZK — عقارات فاخرة وعروض سريعة',
+        brandSub: 'عقارات وعروض',
+        navBuy: 'شراء',
+        navRent: 'إيجار',
+        navOffPlan: 'على الخارطة',
+        navFastOffers: 'عروض سريعة',
+        navDistricts: 'المناطق',
+        navAdvisors: 'المستشارون',
+        savedLabel: 'المحفوظات',
+        openAccountBtn: 'فتح حساب',
+        tourCta: 'جولة خاصة',
+        heroBadge: 'محفظة HDR • سرعة صفقات فورية',
+        heroTitleLine1: 'عمارة استثنائية.',
+        heroTitleLine2: 'عروض سريعة الحركة.',
+        heroSubtitle: 'استكشف بنتهاوس وقصوراً مطلة ومشاريع بدون عمولة مع عدّادات تخصيص مباشرة وجولات فورية وتحليلات عائد شفافة.',
+        searchLocationLabel: 'الموقع أو المشروع',
+        searchLocationPlaceholder: 'إمباير أربيل، دبي مارينا، النخلة...',
+        searchTypeLabel: 'نوع العقار',
+        typeAll: 'جميع الأنواع',
+        typeVilla: 'فيلا',
+        typePenthouse: 'بنتهاوس',
+        typeSky: 'مسكن سماوي',
+        typeTownhouse: 'تاون هاوس',
+        searchBudgetLabel: 'الحد الأقصى للميزانية (USD)',
+        budgetAny: 'أي ميزانية',
+        budget15: 'حتى $1.5M',
+        budget35: 'حتى $3.5M',
+        budget75: 'حتى $7.5M',
+        searchBtn: 'بحث عن عروض',
+        kpi1Val: 'HDR تفاعلي',
+        kpi1: 'جولات تفاعلية للعقار',
+        kpi2Val: '0% عمولة',
+        kpi2: 'تخصيص مباشر من المطور',
+        kpi3Val: '8.4% متوسط',
+        kpi3: 'العائد السنوي الصافي المتوقع',
+        kpi4Val: '24/7 مباشر',
+        kpi4: 'مكتب تثبيت العروض الفوري',
+        fastEyebrow: 'منصة التخصيص السريع',
+        fastTitle: 'أحدث العروض السريعة',
+        fastSubtitle: 'شريط عروض مباشر في منتصف الشاشة — مرّر للإيقاف أو زد السرعة حتى 4x.',
+        pauseMotion: 'إيقاف الحركة',
+        resumeMotion: 'استئناف الحركة',
+        speedLabel: 'السرعة',
+        gridEyebrow: 'مجموعة مختارة',
+        gridTitle: 'العقارات المتاحة',
+        modeAll: 'الكل',
+        flashChip: '⚡ توربو / فلاش',
+        sortFeatured: 'الترتيب: الأسرع أولاً',
+        sortPriceAsc: 'السعر: من الأقل للأعلى',
+        sortPriceDesc: 'السعر: من الأعلى للأقل',
+        sortRoi: 'أعلى عائد ROI',
+        emptyTitle: 'لا توجد عقارات مطابقة',
+        emptySub: 'جرّب إعادة ضبط الفلاتر أو نطاق الميزانية.',
+        resetBtn: 'إعادة ضبط الفلاتر',
+        distEyebrow: 'ممرات رئيسية',
+        distTitle: 'مناطق عالية النمو',
+        avgYield: 'متوسط العائد:',
+        dist1Loc: 'أربيل • إمباير وورلد',
+        dist1Title: 'فلل أفق الدبلوماسية',
+        dist1Desc: 'مجمعات ذكية مسوّرة مع مهبط مروحيات وضرائب منخفضة ونمو رأسمالي متسارع.',
+        dist1Offers: '14 عرضاً نشطاً',
+        dist2Loc: 'دبي • النخلة والمرفأ',
+        dist2Title: 'بنتهاوس واجهة بحرية',
+        dist2Desc: 'خطط سداد بعد التسليم ومراسٍ خاصة لليخوت وسيولة عالية لإعادة البيع.',
+        dist2Offers: '29 عرضاً نشطاً',
+        dist3Loc: 'المتوسط • الريفييرا',
+        dist3Title: 'عقارات ساحلية معمارية',
+        dist3Desc: 'مسابح لا متناهية وأنظمة طاقة حرارية أرضية ومواقع ساحلية نادرة.',
+        dist3Offers: '9 عروض نشطة',
+        conciergeEyebrow: 'المكتب الخاص',
+        conciergeTitle: 'ثبّت عرضاً سريعاً قبل انتهاء التخصيص',
+        conciergeDesc: 'يرتّب مدراء الاستحواذ معاينات مباشرة وتحقق الضمان وأولوية التسعير خلال 15 دقيقة.',
+        advisor1Name: 'إيلينا فانس',
+        advisor1Role: 'الشريك الإداري',
+        advisor2Name: 'طارق المنصور',
+        advisor2Role: 'مكتب الشرق الأوسط والخليج',
+        formName: 'الاسم الكامل',
+        formContact: 'البريد الإلكتروني أو واتساب',
+        formNotes: 'موعد الجولة المفضل أو خطة التمويل أو ملاحظات العرض...',
+        formSubmit: 'طلب عرض أولوية وجولة',
+        footerNote: 'منصة عقارية فاخرة • أسعار وعوائد توضيحية • متوافقة مع تضمين مواقع Google',
+        adminBtn: 'واجهة الإدارة',
+        tabOverview: 'نظرة عامة وجولة',
+        tabFloorplan: 'مخطط الطابق',
+        tabMortgage: 'حاسبة الأقساط',
+        blueprintTitle: 'مخطط معماري تفاعلي',
+        roomSalon: 'الصالون الكبير والطعام',
+        roomSuite: 'الجناح الرئيسي',
+        roomTerrace: 'تراس لا متناهٍ',
+        downPaymentLabel: 'الدفعة المقدمة (%)',
+        termLabel: 'المدة (سنوات)',
+        yearsSuffix: 'سنوات',
+        rateLabel: 'الفائدة التقديرية (%)',
+        monthlyEstimateLabel: 'القسط الشهري التقديري',
+        perMonth: '/ شهر',
+        perYear: '/ سنة',
+        lockOfferNow: 'ثبّت العرض الآن',
+        saveFav: 'حفظ في المفضلة',
+        savedFav: 'محفوظ في المحفظة ✓',
+        bookTourBtn: 'حجز جولة',
+        lockOfferBtn: 'تثبيت العرض',
+        inspect4kBtn: 'معاينة العقار',
+        bedsLabel: 'غرف',
+        bathsLabel: 'حمامات',
+        sqftLabel: 'قدم²',
+        roiLabel: 'عائد ROI',
+        savedTitle: 'المحفظة المحفوظة',
+        savedEmpty: 'لا توجد عقارات محفوظة بعد.',
+        savedTip: 'نصيحة: تثبيت أي عقار يحجز لك نافذة أولوية لمدة 24 ساعة.',
+        openBtn: 'فتح',
+        removeBtn: 'إزالة',
+        accountEyebrow: 'بوابة المستثمرين والمشترين',
+        accountTitle: 'فتح حساب',
+        accountEmailLabel: 'البريد الإلكتروني للحساب',
+        accountRoleLabel: 'نوع الحساب',
+        roleInvestor: 'مستثمر عقاري',
+        roleBuyer: 'مشتري منزل',
+        roleBroker: 'وسيط شريك',
+        accountCurrencyLabel: 'العملة المفضلة',
+        accountSubmit: 'إنشاء حساب BZK',
+        supportDesk: 'مكتب الدعم:',
+        adminEyebrow: 'تبادل أراضي كردستان • واجهة الإدارة',
+        adminTitle: 'وحدة تحكم سرعة العروض والتخصيص',
+        adminEmailLabel: 'البريد الرسمي للإدارة',
+        adminFlashCount: 'عروض الفلاش النشطة',
+        adminInquiryCount: 'الطلبات المثبتة',
+        adminAddBtn: '+ إضافة عرض مباشر',
+        adminOffersHeading: 'التحكم بالمخزون المباشر',
+        adminLogHeading: 'سجل طلبات التثبيت والجولات',
+        adminNoInquiries: 'لا توجد طلبات مسجلة بعد.',
+        toggleFlash: 'تبديل الفلاش',
+        toastSaved: 'تم الحفظ في المحفظة',
+        toastRemoved: 'تمت الإزالة من المحفظة',
+        toastLock: 'بدأ حجز الأولوية لـ 24 ساعة لـ',
+        toastConcierge: 'تم الإرسال إلى kurdistanlandexchange@gmail.com',
+        toastAccount: 'تم تسجيل الحساب لـ',
+        toastOfferAdded: 'تمت إضافة العرض إلى شريط الحركة',
+        toastCurrency: 'تم تغيير العملة إلى',
+        toastSpeed: 'تم ضبط سرعة العروض على'
+      }
+    };
+
+    // Dataset of 4K luxury properties & fast-moving offers with full EN/CKB/AR translations
+    const PROPERTIES = [
+      {
+        id: 'bzk-101',
+        mode: 'Buy',
+        type: 'Villa',
+        priceUSD: 1480000,
+        roi: '8.9%',
+        beds: 6,
+        baths: 7,
+        sqft: 7400,
+        countdownSec: 14200,
+        isFlash: true,
+        image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=85',
+        i18n: {
+          en: { title: 'Aura Horizon Villa', location: 'Empire World, Erbil', offerTag: 'PRICE DROP -$120K', tags: ['KNX Smart Home', 'Private Pool', 'Solar 4K'], desc: 'Cantilevered limestone residence overlooking landscaped diplomatic gardens with double-height glazing, acoustic cinema, and smart climate zoning.' },
+          ckb: { title: 'ڤێلای ئۆرا هۆرایزن', location: 'ئیمپایەر وۆرڵد، هەولێر', offerTag: 'داشکاندن -$120K', tags: ['ماڵی زیرەک KNX', 'مەلەوانگەی تایبەت', 'سۆلار 4K'], desc: 'ڤێلای بەردی کلس بە ڕوانینێکی سەرنجڕاکێش بۆ باخچە دیپلۆماسییەکان، سینەمای دەنگی و کۆنترۆڵی زیرەکی کەشوهەوا.' },
+          ar: { title: 'فيلا أورا هورايزون', location: 'إمباير وورلد، أربيل', offerTag: 'خصم -$120K', tags: ['منزل ذكي KNX', 'مسبح خاص', 'طاقة شمسية 4K'], desc: 'فيلا حجرية معلقة تطل على الحدائق الدبلوماسية مع واجهات زجاجية مزدوجة الارتفاع وسينما صوتية وتوزيع ذكي للتكييف.' }
+        }
+      },
+      {
+        id: 'bzk-102',
+        mode: 'Off-Plan',
+        type: 'Penthouse',
+        priceUSD: 4250000,
+        roi: '8.2%',
+        beds: 4,
+        baths: 5,
+        sqft: 5820,
+        countdownSec: 8900,
+        isFlash: true,
+        image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=85',
+        i18n: {
+          en: { title: 'Marina Crown Penthouse', location: 'Dubai Marina, UAE', offerTag: '0% COMMISSION', tags: ['Sky Deck', 'Private Lift', '60/40 Plan'], desc: 'Full-floor penthouse featuring 360-degree Gulf views, private plunge terrace, and direct developer post-handover terms.' },
+          ckb: { title: 'پێنتهاوسی مارینا کراون', location: 'دوبەی مارینا، ئیمارات', offerTag: '0% عموولە', tags: ['تراسەی ئاسمانی', 'ئەسانسۆری تایبەت', 'پلانی 60/40'], desc: 'پێنتهاوسی تەواو نهۆم بە دیمەنی 360 پلەی کەنداو، مەلەوانگەی تایبەت و مەرجی ڕاستەوخۆی دوای ڕادەستکردن.' },
+          ar: { title: 'بنتهاوس مارينا كراون', location: 'دبي مارينا، الإمارات', offerTag: '0% عمولة', tags: ['سطح سماوي', 'مصعد خاص', 'خطة 60/40'], desc: 'بنتهاوس بطابق كامل بإطلالة 360 درجة على الخليج وتراس مسبح خاص وشروط سداد مباشرة بعد التسليم.' }
+        }
+      },
+      {
+        id: 'bzk-103',
+        mode: 'Buy',
+        type: 'Villa',
+        priceUSD: 6900000,
+        roi: '7.4%',
+        beds: 7,
+        baths: 8,
+        sqft: 9800,
+        countdownSec: 21500,
+        isFlash: false,
+        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85',
+        i18n: {
+          en: { title: 'Solstice Glass Residence', location: 'Palm Jumeirah Frond, Dubai', offerTag: 'FAST ALLOCATION', tags: ['Beachfront', 'Yacht Berth', 'Wine Vault'], desc: 'Architectural beachfront trophy villa crafted with travertine slabs, heated infinity edge, and biometric security.' },
+          ckb: { title: 'کۆشکی شوشەیی سۆلستایس', location: 'پاڵم جومەیرا، دوبەی', offerTag: 'تەرخانکردنی خێرا', tags: ['کەنار دەریا', 'بەندەری یەخت', 'ژووری شەراب'], desc: 'ڤێلایەکی ناوازەی کەنار دەریا بە بەردی تراڤێرتین، مەلەوانگەی گەرمکراو و سیستەمی ئاسایشی بایۆمەتری.' },
+          ar: { title: 'قصر سولستيس الزجاجي', location: 'نخلة جميرا، دبي', offerTag: 'تخصيص سريع', tags: ['واجهة بحرية', 'مرسى يخت', 'قبو خاص'], desc: 'فيلا معمارية فاخرة على البحر بحجر الترافرتين ومسبح لا متناهٍ مدفأ وأنظمة أمان بيومترية.' }
+        }
+      },
+      {
+        id: 'bzk-104',
+        mode: 'Rent',
+        type: 'Sky Residence',
+        priceUSD: 145000,
+        isAnnualRent: true,
+        displayPriceUSD: 2950000,
+        roi: '6.8%',
+        beds: 3,
+        baths: 4,
+        sqft: 3450,
+        countdownSec: 11400,
+        isFlash: true,
+        image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85',
+        i18n: {
+          en: { title: 'Vesper Sky Suite', location: 'Downtown Financial District', offerTag: '2 MONTHS FREE', tags: ['Concierge', '4K Gym', 'EV Valet'], desc: 'Turnkey executive residence with floor-to-ceiling skyline vistas, bespoke Italian millwork, and private lounge access.' },
+          ckb: { title: 'سویتی ئاسمانی ڤێسپەر', location: 'ناوەندی دارایی', offerTag: '2 مانگ بەخۆڕایی', tags: ['کۆنسێرج', 'هۆڵی وەرزش 4K', 'ڤالێی کارەبایی'], desc: 'شوێنی نیشتەجێبوونی ئامادە بە دیمەنی تەواوی شار، دارتاشی ئیتاڵی و هۆڵی تایبەت.' },
+          ar: { title: 'جناح فيسبر السماوي', location: 'الحي المالي المركزي', offerTag: 'شهران مجاناً', tags: ['كونسيرج', 'نادي 4K', 'صف سيارات EV'], desc: 'مسكن تنفيذي جاهز بإطلالات بانورامية وأعمال خشبية إيطالية وصالة خاصة.' }
+        }
+      },
+      {
+        id: 'bzk-105',
+        mode: 'Off-Plan',
+        type: 'Townhouse',
+        priceUSD: 2150000,
+        roi: '7.9%',
+        beds: 4,
+        baths: 5,
+        sqft: 4320,
+        countdownSec: 17800,
+        isFlash: false,
+        image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1600&q=85',
+        i18n: {
+          en: { title: 'Riviera Cliff Townhouse', location: 'Côte d’Azur Reserve', offerTag: 'LOCKED RATE', tags: ['Geothermal', 'Sea Terrace', 'Golden Visa'], desc: 'Terraced coastal townhouse engineered for low-carbon luxury, complete with rooftop dining pavilion and private garden.' },
+          ckb: { title: 'تاونهاوسی ڕیڤیێرا کلیف', location: 'پارێزراوی کۆت دازور', offerTag: 'نرخی جێگیر', tags: ['جیۆتێرمال', 'تراسەی دەریا', 'ڤیزای زێڕین'], desc: 'تاونهاوسی کەناراویی پلەکانی بە وزەی کەم کاربۆن، خواردنگەی سەربان و باخچەی تایبەت.' },
+          ar: { title: 'تاون هاوس ريفييرا كليف', location: 'محمية كوت دازور', offerTag: 'سعر مثبت', tags: ['طاقة أرضية', 'شرفة بحرية', 'إقامة ذهبية'], desc: 'تاون هاوس ساحلي متدرج بتصميم منخفض الكربون مع جلسة علوية وحديقة خاصة.' }
+        }
+      },
+      {
+        id: 'bzk-106',
+        mode: 'Buy',
+        type: 'Sky Residence',
+        priceUSD: 940000,
+        roi: '9.4%',
+        beds: 3,
+        baths: 3,
+        sqft: 2890,
+        countdownSec: 6400,
+        isFlash: true,
+        image: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1600&q=85',
+        i18n: {
+          en: { title: 'Obsidian Atelier Loft', location: 'Erbil Royal Boulevard', offerTag: 'FLASH RELEASE', tags: ['Smart Glass', 'ROI Guaranteed', 'Parking x2'], desc: 'High-yield contemporary loft designed for executive leasing with automated shading and curated gallery lighting.' },
+          ckb: { title: 'لۆفتی ئۆبسیدیان ئەتێلیێ', location: 'شەقامی شاهانە، هەولێر', offerTag: 'ڕاگەیاندنی خێرا', tags: ['شوشەی زیرەک', 'داهاتی مسۆگەر', '2 پارکینگ'], desc: 'لۆفتێکی مۆدێرن بە داهاتی بەرز بۆ بەکرێدان بە پەردەی ئۆتۆماتیک و ڕووناکی گەلەری.' },
+          ar: { title: 'لوفت أوبسيديان أتيليه', location: 'البوليفارد الملكي، أربيل', offerTag: 'إطلاق خاطف', tags: ['زجاج ذكي', 'عائد مضمون', 'موقفان'], desc: 'لوفت عصري عالي العائد مصمم للتأجير التنفيذي مع ستائر آلية وإضاءة معرض فنية.' }
+        }
+      }
+    ];
+
+    const CURRENCY_RATES = {
+      USD: { symbol: '$', rate: 1, decimals: 0 },
+      AED: { symbol: 'AED ', rate: 3.6725, decimals: 0 },
+      EUR: { symbol: '€', rate: 0.92, decimals: 0 },
+      IQD: { symbol: 'IQD ', rate: 1310, decimals: 0 }
+    };
+
+    const STORAGE_KEYS = {
+      saved: 'bzk_4k_saved_ids_v1',
+      lang: 'bzk_4k_lang_v1',
+      currency: 'bzk_4k_currency_v1'
+    };
+
+    function loadSavedIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.saved);
+        if (raw) return new Set(JSON.parse(raw));
+      } catch (_) {}
+      return new Set(['bzk-102']);
+    }
+
+    function persistSavedIds(set) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.saved, JSON.stringify([...set]));
+      } catch (_) {}
+    }
+
+    function loadPref(key, fallback) {
+      try {
+        return localStorage.getItem(key) || fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    const state = {
+      lang: loadPref(STORAGE_KEYS.lang, 'en'),
+      currency: loadPref(STORAGE_KEYS.currency, 'USD'),
+      mode: 'All',
+      flashOnly: false,
+      type: 'All',
+      maxBudget: 999999999,
+      locationQuery: '',
+      sort: 'featured',
+      savedIds: loadSavedIds(),
+      activeModalId: null,
+      motionPaused: false,
+      speedStepIndex: 0 // 0: 1x, 1: 2x, 2: 4x
+    };
+
+    const SPEED_STEPS = [1, 2, 4];
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    }
+
+    function propText(prop) {
+      return prop.i18n[state.lang] || prop.i18n.en;
+    }
+
+    function formatMoney(usdAmount, isRent = false) {
+      const cfg = CURRENCY_RATES[state.currency] || CURRENCY_RATES.USD;
+      const converted = Math.round(usdAmount * cfg.rate);
+      const locale = state.lang === 'ar' ? 'ar-IQ' : state.lang === 'ckb' ? 'ckb-IQ' : 'en-US';
+      const formatted = cfg.symbol + converted.toLocaleString(locale);
+      return isRent ? `${formatted} ${t('perYear')}` : formatted;
+    }
+
+    function formatCountdown(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2800);
+    }
+
+    function applyLanguage(lang) {
+      state.lang = I18N[lang] ? lang : 'en';
+      try { localStorage.setItem(STORAGE_KEYS.lang, state.lang); } catch (_) {}
+
+      const dict = I18N[state.lang];
+      document.documentElement.lang = state.lang === 'ckb' ? 'ckb' : state.lang;
+      document.documentElement.dir = dict.dir;
+      document.title = dict.pageTitle;
+
+      // Update switcher active states
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.dataset.lang === state.lang;
+        btn.className = active
+          ? 'lang-btn px-2.5 py-1.5 rounded-lg bg-champagne text-obsidian transition cursor-pointer'
+          : 'lang-btn px-2.5 py-1.5 rounded-lg text-gray-300 hover:text-white transition cursor-pointer';
+      });
+
+      // Translate static elements
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (dict[key]) el.placeholder = dict[key];
+      });
+
+      // Motion labels
+      document.getElementById('toggleMotionBtn').textContent = state.motionPaused ? t('resumeMotion') : t('pauseMotion');
+      document.getElementById('boostSpeedBtn').textContent = `${t('speedLabel')}: ${SPEED_STEPS[state.speedStepIndex]}x`;
+
+      // Flash chip active styling
+      const flashBtn = document.getElementById('flashChipBtn');
+      flashBtn.className = state.flashOnly
+        ? 'px-3.5 py-2 rounded-xl bg-emerald-400 text-obsidian text-xs sm:text-sm font-bold transition cursor-pointer'
+        : 'px-3.5 py-2 rounded-xl bg-slateLuxury border border-white/15 hover:border-emerald-400/60 text-xs sm:text-sm font-semibold text-emerald-300 transition cursor-pointer';
+
+      populateConciergeSelect();
+      renderTicker();
+      renderFastRail();
+      renderGrid();
+      renderSavedDrawer();
+      renderAdminConsole();
+      if (state.activeModalId) openPropertyModal(state.activeModalId);
+    }
+
+    function renderTicker() {
+      const items = PROPERTIES.map(p => {
+        const txt = propText(p);
+        return `<button type="button" onclick="openPropertyModal('${p.id}')" class="inline-flex items-center gap-2.5 hover:text-goldBright transition cursor-pointer shrink-0">
+          <span class="px-2 py-0.5 rounded bg-champagne/20 text-champagne font-bold text-[11px]">${txt.offerTag}</span>
+          <span class="text-white font-medium">${txt.title}</span>
+          <span class="text-gray-400">•</span>
+          <span class="text-emerald-400 font-semibold">${formatMoney(p.priceUSD, p.isAnnualRent)}</span>
+          <span class="text-xs text-gray-400 font-mono" data-countdown-id="${p.id}">${formatCountdown(p.countdownSec)}</span>
+        </button>`;
+      }).join('');
+      document.getElementById('tickerTrack').innerHTML = items + items;
+    }
+
+    function renderFastRail() {
+      const cards = PROPERTIES.map(p => {
+        const txt = propText(p);
+        return `
+          <article class="property-card w-[420px] sm:w-[560px] lg:w-[640px] shrink-0 rounded-3xl bg-obsidian border border-champagne/30 hover:border-champagne overflow-hidden transition shadow-2xl relative group">
+            <div class="relative h-[360px] sm:h-[440px] lg:h-[490px] overflow-hidden img-fallback-bg">
+              <img src="${p.image}" alt="${txt.title}" class="card-4k-img w-full h-full object-cover" onerror="this.style.opacity='0'" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-black/30"></div>
+              <span class="absolute top-4 start-4 px-3.5 py-1.5 rounded-full bg-champagne text-obsidian text-xs font-bold uppercase shadow">${txt.offerTag}</span>
+              <span class="absolute top-4 end-4 px-3.5 py-1.5 rounded-full bg-obsidian/90 border border-white/15 text-xs font-mono text-emerald-400" data-countdown-id="${p.id}">${formatCountdown(p.countdownSec)}</span>
+              <div class="absolute bottom-0 inset-x-0 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="min-w-0">
+                  <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-champagne font-semibold">
+                    <span>📍</span>
+                    <span class="truncate">${txt.location}</span>
+                  </div>
+                  <h3 class="font-display text-3xl sm:text-4xl text-white font-semibold truncate mt-0.5">${txt.title}</h3>
+                  <div class="text-xs text-gray-300 mt-1">${p.beds} ${t('bedsLabel')} • ${p.sqft.toLocaleString()} ${t('sqftLabel')} • <span class="text-emerald-400 font-semibold">${p.roi} ROI</span></div>
+                </div>
+                <div class="flex flex-col sm:items-end gap-2.5 shrink-0">
+                  <div class="px-4 py-1.5 rounded-2xl bg-obsidian/90 border border-champagne/40 text-2xl sm:text-3xl font-bold text-goldBright shadow-glowGold">
+                    ${formatMoney(p.priceUSD, p.isAnnualRent)}
+                  </div>
+                  <div class="flex gap-2">
+                    <button type="button" onclick="openPropertyModal('${p.id}')" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md text-xs sm:text-sm font-semibold text-white transition cursor-pointer">${t('tourCta')}</button>
+                    <button type="button" onclick="lockOffer('${p.id}')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-champagne to-goldBright text-obsidian text-xs sm:text-sm font-bold transition hover:brightness-110 cursor-pointer">${t('lockOfferBtn')}</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      document.getElementById('fastRailTrack').innerHTML = cards + cards;
+    }
+
+    function getFilteredProperties() {
+      let list = PROPERTIES.filter(p => {
+        const txt = propText(p);
+        const matchesMode = state.mode === 'All' || p.mode === state.mode;
+        const matchesFlash = !state.flashOnly || p.isFlash;
+        const matchesType = state.type === 'All' || p.type === state.type;
+        const effectivePrice = p.displayPriceUSD || p.priceUSD;
+        const matchesBudget = effectivePrice <= state.maxBudget;
+        const q = state.locationQuery.trim().toLowerCase();
+        const matchesQuery = !q
+          || txt.title.toLowerCase().includes(q)
+          || txt.location.toLowerCase().includes(q)
+          || p.i18n.en.title.toLowerCase().includes(q)
+          || p.i18n.en.location.toLowerCase().includes(q)
+          || p.type.toLowerCase().includes(q);
+        return matchesMode && matchesFlash && matchesType && matchesBudget && matchesQuery;
+      });
+
+      if (state.sort === 'price-asc') list.sort((a, b) => a.priceUSD - b.priceUSD);
+      else if (state.sort === 'price-desc') list.sort((a, b) => b.priceUSD - a.priceUSD);
+      else if (state.sort === 'roi-desc') list.sort((a, b) => parseFloat(b.roi) - parseFloat(a.roi));
+      else list.sort((a, b) => a.countdownSec - b.countdownSec);
+
+      return list;
+    }
+
+    function modeLabel(mode) {
+      if (mode === 'Buy') return t('navBuy');
+      if (mode === 'Rent') return t('navRent');
+      if (mode === 'Off-Plan') return t('navOffPlan');
+      return mode;
+    }
+
+    function typeLabel(type) {
+      if (type === 'Villa') return t('typeVilla');
+      if (type === 'Penthouse') return t('typePenthouse');
+      if (type === 'Sky Residence') return t('typeSky');
+      if (type === 'Townhouse') return t('typeTownhouse');
+      return type;
+    }
+
+    function renderGrid() {
+      const list = getFilteredProperties();
+      const grid = document.getElementById('propertyGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(p => {
+        const txt = propText(p);
+        const isSaved = state.savedIds.has(p.id);
+        return `
+          <article class="property-card group rounded-3xl bg-slateLuxury border border-white/10 hover:border-champagne/60 overflow-hidden transition flex flex-col justify-between shadow-lg">
+            <div>
+              <div class="relative h-60 overflow-hidden img-fallback-bg">
+                <img src="${p.image}" alt="${txt.title}" class="card-4k-img w-full h-full object-cover" onerror="this.style.opacity='0'" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slateLuxury via-transparent to-black/35"></div>
+                <div class="absolute top-4 start-4 flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-obsidian/85 border border-champagne/40 text-champagne text-xs font-semibold">${modeLabel(p.mode)}</span>
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-semibold">${txt.offerTag}</span>
+                </div>
+                <button type="button" onclick="toggleSave('${p.id}')" aria-label="Save property" class="absolute top-4 end-4 w-10 h-10 rounded-full bg-obsidian/80 border border-white/15 flex items-center justify-center hover:border-champagne transition cursor-pointer">
+                  <svg class="w-5 h-5 ${isSaved ? 'text-champagne' : 'text-gray-400'}" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </button>
+                <div class="absolute bottom-3 start-5 end-5 flex items-center justify-between text-xs text-gray-200">
+                  <span>${txt.location}</span>
+                  <span class="font-mono text-champagne">${formatCountdown(p.countdownSec)}</span>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <span class="text-xs text-gray-400 uppercase tracking-wider">${typeLabel(p.type)}</span>
+                    <h3 class="font-display text-2xl text-white font-semibold">${txt.title}</h3>
+                  </div>
+                  <div class="text-end">
+                    <div class="text-xl font-bold text-goldBright">${formatMoney(p.priceUSD, p.isAnnualRent)}</div>
+                    <div class="text-xs text-emerald-400 font-medium">${p.roi} ${t('roiLabel')}</div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-center bg-obsidian/70 rounded-2xl p-3 border border-white/5 text-xs">
+                  <div><strong class="text-white text-sm">${p.beds}</strong> <span class="text-gray-400">${t('bedsLabel')}</span></div>
+                  <div><strong class="text-white text-sm">${p.baths}</strong> <span class="text-gray-400">${t('bathsLabel')}</span></div>
+                  <div><strong class="text-white text-sm">${p.sqft.toLocaleString()}</strong> <span class="text-gray-400">${t('sqftLabel')}</span></div>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5">
+                  ${txt.tags.map(tag => `<span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] text-gray-300">${tag}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 flex gap-3">
+              <button type="button" onclick="openPropertyModal('${p.id}')" class="flex-1 py-2.5 rounded-xl bg-obsidian border border-white/15 hover:border-champagne text-sm font-medium text-white transition cursor-pointer">${t('inspect4kBtn')}</button>
+              <button type="button" onclick="lockOffer('${p.id}')" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-champagne to-goldBright text-obsidian text-sm font-semibold hover:brightness-110 transition cursor-pointer">${t('lockOfferBtn')}</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderSavedDrawer() {
+      document.getElementById('savedCount').textContent = state.savedIds.size;
+      const listEl = document.getElementById('savedList');
+      const savedProps = PROPERTIES.filter(p => state.savedIds.has(p.id));
+      if (!savedProps.length) {
+        listEl.innerHTML = `<p class="text-sm text-gray-400">${t('savedEmpty')}</p>`;
+        return;
+      }
+      listEl.innerHTML = savedProps.map(p => {
+        const txt = propText(p);
+        return `
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-obsidian border border-white/10">
+            <img src="${p.image}" alt="${txt.title}" class="w-16 h-16 rounded-xl object-cover shrink-0 img-fallback-bg" onerror="this.style.opacity='0'" />
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-semibold text-white truncate">${txt.title}</div>
+              <div class="text-xs text-champagne font-semibold">${formatMoney(p.priceUSD, p.isAnnualRent)}</div>
+              <div class="flex gap-3 mt-1.5">
+                <button type="button" onclick="openPropertyModal('${p.id}')" class="text-[11px] text-gray-300 hover:text-white underline cursor-pointer">${t('openBtn')}</button>
+                <button type="button" onclick="toggleSave('${p.id}')" class="text-[11px] text-rose-400 hover:text-rose-300 cursor-pointer">${t('removeBtn')}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function populateConciergeSelect() {
+      const sel = document.getElementById('conciergeProperty');
+      const prev = sel.value;
+      sel.innerHTML = PROPERTIES.map(p => {
+        const txt = propText(p);
+        return `<option value="${p.id}">${txt.title} — ${txt.location} (${txt.offerTag})</option>`;
+      }).join('');
+      if (prev) sel.value = prev;
+    }
+
+    window.toggleSave = function(id) {
+      if (state.savedIds.has(id)) {
+        state.savedIds.delete(id);
+        showToast(t('toastRemoved'));
+      } else {
+        state.savedIds.add(id);
+        showToast(t('toastSaved'));
+      }
+      persistSavedIds(state.savedIds);
+      renderGrid();
+      renderSavedDrawer();
+      updateModalSaveButton();
+    };
+
+    window.lockOffer = function(id) {
+      const prop = PROPERTIES.find(p => p.id === id);
+      if (!prop) return;
+      document.getElementById('conciergeProperty').value = id;
+      state.inquiries.unshift({
+        id: id,
+        title: propText(prop).title,
+        contact: 'Offer Lock Desk',
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      renderAdminConsole();
+      showToast(`${t('toastLock')} ${propText(prop).title}`);
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    function updateMortgageCalc(prop) {
+      const dp = Number(document.getElementById('downPaymentRange').value);
+      const years = Number(document.getElementById('termRange').value);
+      const rate = Number(document.getElementById('rateRange').value);
+      document.getElementById('downPaymentValue').textContent = `${dp}%`;
+      document.getElementById('termValue').textContent = `${years} ${t('yearsSuffix')}`;
+      document.getElementById('rateValue').textContent = `${rate}%`;
+
+      const principal = (prop.displayPriceUSD || prop.priceUSD) * (1 - dp / 100);
+      const monthlyRate = rate / 100 / 12;
+      const n = years * 12;
+      const monthlyUSD = monthlyRate === 0 ? principal / n : (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -n));
+      document.getElementById('monthlyEstimate').textContent = `${formatMoney(monthlyUSD)} ${t('perMonth')}`;
+    }
+
+    function updateModalSaveButton() {
+      const btn = document.getElementById('modalSaveBtn');
+      if (!state.activeModalId) return;
+      btn.textContent = state.savedIds.has(state.activeModalId) ? t('savedFav') : t('saveFav');
+    }
+
+    window.openPropertyModal = function(id) {
+      const prop = PROPERTIES.find(p => p.id === id);
+      if (!prop) return;
+      state.activeModalId = id;
+      const txt = propText(prop);
+
+      document.getElementById('modalImg').src = prop.image;
+      document.getElementById('modalImg').alt = txt.title;
+      document.getElementById('modalBadge').textContent = txt.offerTag;
+      document.getElementById('modalTitle').textContent = txt.title;
+      document.getElementById('modalLocation').textContent = txt.location;
+      document.getElementById('modalPrice').textContent = formatMoney(prop.priceUSD, prop.isAnnualRent);
+      document.getElementById('modalDesc').textContent = txt.desc;
+      document.getElementById('modalSqftLabel').textContent = `${prop.sqft.toLocaleString()} ${t('sqftLabel')}`;
+
+      document.getElementById('modalStats').innerHTML = `
+        <div class="bg-obsidian rounded-2xl p-3.5 border border-white/10"><div class="text-xs text-gray-400">${t('bedsLabel')}</div><div class="text-xl font-bold text-white mt-0.5">${prop.beds}</div></div>
+        <div class="bg-obsidian rounded-2xl p-3.5 border border-white/10"><div class="text-xs text-gray-400">${t('bathsLabel')}</div><div class="text-xl font-bold text-white mt-0.5">${prop.baths}</div></div>
+        <div class="bg-obsidian rounded-2xl p-3.5 border border-white/10"><div class="text-xs text-gray-400">${t('sqftLabel')}</div><div class="text-xl font-bold text-white mt-0.5">${prop.sqft.toLocaleString()}</div></div>
+        <div class="bg-obsidian rounded-2xl p-3.5 border border-white/10"><div class="text-xs text-gray-400">${t('roiLabel')}</div><div class="text-xl font-bold text-emerald-400 mt-0.5">${prop.roi}</div></div>
+      `;
+
+      document.getElementById('modalTags').innerHTML = txt.tags
+        .map(tag => `<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-200">${tag}</span>`)
+        .join('');
+
+      updateModalSaveButton();
+      updateMortgageCalc(prop);
+
+      const modal = document.getElementById('propertyModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    function renderAdminConsole() {
+      const flashCount = PROPERTIES.filter(p => p.isFlash).length;
+      document.getElementById('adminFlashCountVal').textContent = String(flashCount);
+      document.getElementById('adminInquiryCountVal').textContent = String(state.inquiries.length);
+
+      document.getElementById('adminOffersList').innerHTML = PROPERTIES.map(p => {
+        const txt = propText(p);
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-obsidian border border-white/10 text-xs">
+            <div class="min-w-0">
+              <div class="font-semibold text-white truncate">${txt.title} <span class="text-gray-400">(${txt.location})</span></div>
+              <div class="text-champagne">${formatMoney(p.priceUSD, p.isAnnualRent)}</div>
+            </div>
+            <button type="button" onclick="adminToggleFlash('${p.id}')" class="px-3 py-1.5 rounded-lg font-semibold cursor-pointer ${p.isFlash ? 'bg-emerald-400 text-obsidian' : 'bg-white/10 text-gray-300'}">
+              ${p.isFlash ? '⚡ FLASH ON' : t('toggleFlash')}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      const logEl = document.getElementById('adminInquiryLog');
+      if (!state.inquiries.length) {
+        logEl.innerHTML = `<div class="text-gray-500">${t('adminNoInquiries')}</div>`;
+      } else {
+        logEl.innerHTML = state.inquiries.map(item => `
+          <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-obsidian/70 border border-white/10">
+            <span class="text-white font-medium">${item.title}</span>
+            <span class="text-gray-400">${item.contact} • ${item.time}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    window.adminToggleFlash = function(id) {
+      const prop = PROPERTIES.find(p => p.id === id);
+      if (!prop) return;
+      prop.isFlash = !prop.isFlash;
+      renderGrid();
+      renderAdminConsole();
+    };
+
+    function closePropertyModal() {
+      const modal = document.getElementById('propertyModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.activeModalId = null;
+    }
+
+    // Event bindings
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+
+    document.getElementById('currencySelect').value = state.currency;
+    document.getElementById('currencySelect').addEventListener('change', (e) => {
+      state.currency = e.target.value;
+      try { localStorage.setItem(STORAGE_KEYS.currency, state.currency); } catch (_) {}
+      renderTicker();
+      renderFastRail();
+      renderGrid();
+      renderSavedDrawer();
+      if (state.activeModalId) openPropertyModal(state.activeModalId);
+      showToast(`${t('toastCurrency')} ${state.currency}`);
+    });
+
+    document.getElementById('flashChipBtn').addEventListener('click', () => {
+      state.flashOnly = !state.flashOnly;
+      applyLanguage(state.lang);
+    });
+
+    document.querySelectorAll('.mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll('.mode-tab').forEach(b => {
+          b.className = b === btn
+            ? 'mode-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-champagne text-obsidian cursor-pointer'
+            : 'mode-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-gray-300 hover:text-white cursor-pointer';
+        });
+        renderGrid();
+      });
+    });
+
+    document.querySelectorAll('.nav-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.navMode;
+        document.querySelectorAll('.mode-tab').forEach(b => {
+          const active = b.dataset.mode === state.mode;
+          b.className = active
+            ? 'mode-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-champagne text-obsidian cursor-pointer'
+            : 'mode-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-gray-300 hover:text-white cursor-pointer';
+        });
+        renderGrid();
+        document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById('heroSearchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.locationQuery = document.getElementById('searchLocation').value;
+      state.type = document.getElementById('searchType').value;
+      state.maxBudget = Number(document.getElementById('searchBudget').value);
+      renderGrid();
+      document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      state.mode = 'All';
+      state.flashOnly = false;
+      state.type = 'All';
+      state.maxBudget = 999999999;
+      state.locationQuery = '';
+      document.getElementById('searchLocation').value = '';
+      document.getElementById('searchType').value = 'All';
+      document.getElementById('searchBudget').value = '999999999';
+      applyLanguage(state.lang);
+    });
+
+    // Motion controls (1x, 2x, 4x)
+    document.getElementById('toggleMotionBtn').addEventListener('click', () => {
+      state.motionPaused = !state.motionPaused;
+      document.getElementById('tickerTrack').classList.toggle('paused', state.motionPaused);
+      document.getElementById('fastRailTrack').classList.toggle('paused', state.motionPaused);
+      document.getElementById('toggleMotionBtn').textContent = state.motionPaused ? t('resumeMotion') : t('pauseMotion');
+    });
+
+    document.getElementById('boostSpeedBtn').addEventListener('click', () => {
+      state.speedStepIndex = (state.speedStepIndex + 1) % SPEED_STEPS.length;
+      const mult = SPEED_STEPS[state.speedStepIndex];
+      document.getElementById('tickerTrack').style.animationDuration = `${22 / mult}s`;
+      document.getElementById('fastRailTrack').style.animationDuration = `${30 / mult}s`;
+      document.getElementById('boostSpeedBtn').textContent = `${t('speedLabel')}: ${mult}x`;
+      showToast(`${t('toastSpeed')} ${mult}x`);
+    });
+
+    // Modal & drawer controls
+    document.getElementById('closeModalBtn').addEventListener('click', closePropertyModal);
+    document.getElementById('propertyModal').addEventListener('click', (e) => {
+      if (e.target.id === 'propertyModal') closePropertyModal();
+    });
+
+    document.querySelectorAll('.modal-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.modal-tab').forEach(b => {
+          b.className = b === btn
+            ? 'modal-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-champagne text-obsidian cursor-pointer'
+            : 'modal-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian text-gray-300 hover:text-white cursor-pointer';
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('hidden', p.id !== `tab-${target}`);
+        });
+      });
+    });
+
+    ['downPaymentRange', 'termRange', 'rateRange'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        const prop = PROPERTIES.find(p => p.id === state.activeModalId);
+        if (prop) updateMortgageCalc(prop);
+      });
+    });
+
+    document.getElementById('modalSaveBtn').addEventListener('click', () => {
+      if (state.activeModalId) toggleSave(state.activeModalId);
+    });
+    document.getElementById('modalBookTourBtn').addEventListener('click', () => {
+      const id = state.activeModalId;
+      closePropertyModal();
+      if (id) lockOffer(id);
+    });
+    document.getElementById('modalLockOfferBtn').addEventListener('click', () => {
+      const id = state.activeModalId;
+      closePropertyModal();
+      if (id) lockOffer(id);
+    });
+    document.getElementById('modalLockBtn').addEventListener('click', () => {
+      const id = state.activeModalId;
+      closePropertyModal();
+      if (id) lockOffer(id);
+    });
+
+    document.getElementById('openSavedBtn').addEventListener('click', () => {
+      renderSavedDrawer();
+      const drawer = document.getElementById('savedDrawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    });
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => {
+      const drawer = document.getElementById('savedDrawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    });
+
+    document.getElementById('conciergeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('conciergeName').value.trim();
+      const contact = document.getElementById('conciergeContact').value.trim();
+      const propId = document.getElementById('conciergeProperty').value;
+      const prop = PROPERTIES.find(p => p.id === propId);
+      state.inquiries.unshift({
+        id: propId,
+        title: prop ? propText(prop).title : 'Concierge Request',
+        contact: `${name} (${contact})`,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      renderAdminConsole();
+      showToast(t('toastConcierge'));
+      e.target.reset();
+    });
+
+    // Open Account Modal bindings
+    const accountModal = document.getElementById('accountModal');
+    document.getElementById('openAccountBtn').addEventListener('click', () => {
+      document.getElementById('accountCurrency').value = state.currency;
+      accountModal.classList.remove('hidden');
+      accountModal.classList.add('flex');
+    });
+    document.getElementById('closeAccountBtn').addEventListener('click', () => {
+      accountModal.classList.add('hidden');
+      accountModal.classList.remove('flex');
+    });
+    accountModal.addEventListener('click', (e) => {
+      if (e.target.id === 'accountModal') {
+        accountModal.classList.add('hidden');
+        accountModal.classList.remove('flex');
+      }
+    });
+    document.getElementById('accountForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('accountName').value.trim();
+      const chosenCurrency = document.getElementById('accountCurrency').value;
+      state.currency = chosenCurrency;
+      document.getElementById('currencySelect').value = chosenCurrency;
+      try { localStorage.setItem(STORAGE_KEYS.currency, chosenCurrency); } catch (_) {}
+      accountModal.classList.add('hidden');
+      accountModal.classList.remove('flex');
+      applyLanguage(state.lang);
+      showToast(`${t('toastAccount')} ${name}`);
+      e.target.reset();
+    });
+
+    // Kurdistan Flag Admin Modal bindings
+    const adminModal = document.getElementById('adminModal');
+    function openAdminModal() {
+      renderAdminConsole();
+      adminModal.classList.remove('hidden');
+      adminModal.classList.add('flex');
+    }
+    function closeAdminModal() {
+      adminModal.classList.add('hidden');
+      adminModal.classList.remove('flex');
+    }
+    document.getElementById('openAdminBtn').addEventListener('click', openAdminModal);
+    document.getElementById('closeAdminBtn').addEventListener('click', closeAdminModal);
+    adminModal.addEventListener('click', (e) => {
+      if (e.target.id === 'adminModal') closeAdminModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+        e.preventDefault();
+        if (adminModal.classList.contains('hidden')) openAdminModal();
+        else closeAdminModal();
+      }
+    });
+    const clearInquiriesBtn = document.getElementById('adminClearInquiriesBtn');
+    if (clearInquiriesBtn) {
+      clearInquiriesBtn.addEventListener('click', () => {
+        state.inquiries = [];
+        renderAdminConsole();
+        showToast('Inquiry log cleared');
+      });
+    }
+    const resetDemoBtn = document.getElementById('adminResetDemoBtn');
+    if (resetDemoBtn) {
+      resetDemoBtn.addEventListener('click', () => {
+        state.inquiries = [];
+        state.savedIds = new Set(['bzk-102']);
+        persistSavedIds(state.savedIds);
+        populateConciergeSelect();
+        renderTicker();
+        renderFastRail();
+        renderGrid();
+        renderSavedDrawer();
+        renderAdminConsole();
+        showToast('Demo data reset');
+      });
+    }
+    document.getElementById('adminAddOfferForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('adminOfferTitle').value.trim();
+      const location = document.getElementById('adminOfferLoc').value.trim();
+      const priceUSD = Number(document.getElementById('adminOfferPrice').value) || 850000;
+      const newProp = {
+        id: 'bzk-' + Date.now(),
+        mode: 'Buy',
+        type: 'Villa',
+        priceUSD,
+        roi: '8.6%',
+        beds: 5,
+        baths: 6,
+        sqft: 5600,
+        countdownSec: 10800,
+        isFlash: true,
+        image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=85',
+        i18n: {
+          en: { title, location, offerTag: 'NEW FLASH', tags: ['Verified', 'Direct Desk'], desc: 'Newly added live offer from Kurdistan Land Exchange admin desk.' },
+          ckb: { title, location, offerTag: 'ئۆفەری نوێ', tags: ['دڵنیاکراو', 'مێزی ڕاستەوخۆ'], desc: 'ئۆفەری نوێی زیادکراو لە لایەن ئەدمینی ئاڵوگۆڕی زەوی کوردستان.' },
+          ar: { title, location, offerTag: 'عرض جديد', tags: ['موثق', 'مكتب مباشر'], desc: 'عرض مباشر جديد مضاف من إدارة تبادل أراضي كردستان.' }
+        }
+      };
+      PROPERTIES.unshift(newProp);
+      populateConciergeSelect();
+      renderTicker();
+      renderFastRail();
+      renderGrid();
+      renderAdminConsole();
+      showToast(t('toastOfferAdded'));
+      e.target.reset();
+    });
+
+    // Ensure inquiries array exists on state
+    state.inquiries = state.inquiries || [];
+
+    // Live countdown ticker for fast-moving offers
+    setInterval(() => {
+      PROPERTIES.forEach(p => {
+        p.countdownSec = p.countdownSec > 1 ? p.countdownSec - 1 : 14400;
+        const formatted = formatCountdown(p.countdownSec);
+        document.querySelectorAll(`[data-countdown-id="${p.id}"]`).forEach(el => {
+          el.textContent = formatted;
+        });
+      });
+    }, 1000);
+
+    // Subtle hero parallax on pointer movement
+    const heroParallax = document.getElementById('heroParallax');
+    window.addEventListener('mousemove', (e) => {
+      if (!heroParallax) return;
+      const x = (e.clientX / window.innerWidth - 0.5) * -14;
+      const y = (e.clientY / window.innerHeight - 0.5) * -10;
+      heroParallax.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1.06)`;
+    });
+
+    // Initial render
+    applyLanguage(state.lang);
+  </script>
+</body>
+</html>
